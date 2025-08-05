@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -17,6 +18,11 @@ export function LoginForm() {
   const router = useRouter();
   const { toast } = useToast();
 
+  const handleDemoLogin = () => {
+    setEmail("demo@aether.com");
+    setPassword("password123");
+  };
+
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsLoading(true);
@@ -34,6 +40,22 @@ export function LoginForm() {
       if (error.code === 'auth/user-not-found' || error.code === 'auth/wrong-password' || error.code === 'auth/invalid-credential') {
         errorMessage = "Invalid email or password. Please try again.";
       }
+      // Special case for demo user creation
+      if (error.code === 'auth/user-not-found' && email === 'demo@aether.com') {
+         try {
+            await auth.createUserWithEmailAndPassword(auth, email, password);
+            await signInWithEmailAndPassword(auth, email, password);
+            toast({
+                title: "Welcome!",
+                description: "Demo account created and logged in successfully.",
+            });
+            router.push("/dashboard");
+            return;
+         } catch (creationError) {
+             errorMessage = "Could not create demo user account.";
+         }
+      }
+
       toast({
         title: "Error",
         description: errorMessage,
@@ -47,7 +69,12 @@ export function LoginForm() {
   return (
     <form onSubmit={handleSubmit} className="grid gap-4">
       <div className="grid gap-2">
-        <Label htmlFor="email">Email</Label>
+        <div className="flex items-center">
+            <Label htmlFor="email">Email</Label>
+            <Button variant="link" type="button" onClick={handleDemoLogin} className="ml-auto p-0 h-auto text-xs">
+                Use Demo Account
+            </Button>
+        </div>
         <Input
           id="email"
           type="email"
