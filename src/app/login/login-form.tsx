@@ -49,12 +49,16 @@ export function LoginForm() {
                 description: "Demo account created and logged in successfully.",
             });
             router.push("/dashboard");
+            setIsLoading(false);
             return; // Exit after successful creation and login
          } catch (creationError) {
+             console.error("Demo account creation failed:", creationError);
              errorMessage = "Could not create demo user account.";
          }
       } else if (error.code === 'auth/user-not-found' || error.code === 'auth/wrong-password' || error.code === 'auth/invalid-credential') {
         errorMessage = "Invalid email or password. Please try again.";
+      } else {
+        console.error("Login error:", error);
       }
 
       toast({
