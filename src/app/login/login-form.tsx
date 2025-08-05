@@ -37,10 +37,7 @@ export function LoginForm() {
       });
       router.push("/dashboard");
     } catch (error: any) {
-      let errorMessage = "An unexpected error occurred.";
-      if (error.code === 'auth/user-not-found' || error.code === 'auth/wrong-password' || error.code === 'auth/invalid-credential') {
-        errorMessage = "Invalid email or password. Please try again.";
-      }
+      let errorMessage = "An unexpected error occurred. Please try again.";
       
       // Special case for demo user creation
       if (error.code === 'auth/user-not-found' && email === 'demo@aether.com') {
@@ -52,11 +49,12 @@ export function LoginForm() {
                 description: "Demo account created and logged in successfully.",
             });
             router.push("/dashboard");
-            setIsLoading(false);
-            return;
+            return; // Exit after successful creation and login
          } catch (creationError) {
              errorMessage = "Could not create demo user account.";
          }
+      } else if (error.code === 'auth/user-not-found' || error.code === 'auth/wrong-password' || error.code === 'auth/invalid-credential') {
+        errorMessage = "Invalid email or password. Please try again.";
       }
 
       toast({
