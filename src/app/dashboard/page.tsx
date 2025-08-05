@@ -8,7 +8,7 @@ import { Footer } from '@/components/footer';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
-import { ArrowRight, BookOpen, Users, User as UserIcon, Loader2 } from 'lucide-react';
+import { ArrowRight, BookOpen, Users, User as UserIcon, Loader2, MessageCircle } from 'lucide-react';
 import { Progress } from '@/components/ui/progress';
 
 const enrolledCourses = [
@@ -24,7 +24,14 @@ const enrolledCourses = [
   },
 ];
 
-const otherLinks = [
+const quickLinks = [
+    {
+        title: 'Explore Courses',
+        icon: <BookOpen className="w-4 h-4 text-muted-foreground" />,
+        description: 'Browse our full course catalog.',
+        href: '/courses',
+        cta: 'View Courses'
+    },
     {
         title: 'Community Hub',
         icon: <Users className="w-4 h-4 text-muted-foreground" />,
@@ -38,6 +45,14 @@ const otherLinks = [
         description: 'Keep your account details up to date.',
         href: '#',
         cta: 'Manage Profile',
+        disabled: true
+    },
+    {
+        title: 'Contact Mentor',
+        icon: <MessageCircle className="w-4 h-4 text-muted-foreground" />,
+        description: 'Get help from your Horizon mentor.',
+        href: '#',
+        cta: 'Message Mentor',
         disabled: true
     }
 ]
@@ -121,23 +136,26 @@ export default function DashboardPage() {
                 )}
             </div>
 
-            <div className="grid gap-6 md:grid-cols-2">
-                {otherLinks.map(link => (
-                    <Card key={link.title}>
-                        <CardHeader className="flex flex-row items-center justify-between pb-2">
-                            <CardTitle className="text-sm font-medium">{link.title}</CardTitle>
-                            {link.icon}
-                        </CardHeader>
-                        <CardContent>
-                            <p className="text-xs text-muted-foreground mb-4">{link.description}</p>
-                            <Button asChild variant="outline" disabled={link.disabled}>
-                                <Link href={link.href}>
-                                    {link.cta} <ArrowRight className="ml-2 h-4 w-4" />
-                                </Link>
-                            </Button>
-                        </CardContent>
-                    </Card>
-                ))}
+            <div>
+                 <h2 className="text-2xl font-bold tracking-tight mb-4 font-headline">Quick Links</h2>
+                <div className="grid gap-6 md:grid-cols-2">
+                    {quickLinks.map(link => (
+                        <Card key={link.title}>
+                            <CardHeader className="flex flex-row items-center justify-between pb-2">
+                                <CardTitle className="text-sm font-medium">{link.title}</CardTitle>
+                                {link.icon}
+                            </CardHeader>
+                            <CardContent>
+                                <p className="text-xs text-muted-foreground mb-4">{link.description}</p>
+                                <Button asChild variant="outline" disabled={link.disabled} size="sm">
+                                    <Link href={link.href}>
+                                        {link.cta} <ArrowRight className="ml-2 h-4 w-4" />
+                                    </Link>
+                                </Button>
+                            </CardContent>
+                        </Card>
+                    ))}
+                </div>
             </div>
           </div>
         </section>
@@ -145,4 +163,3 @@ export default function DashboardPage() {
       <Footer />
     </div>
   );
-}
