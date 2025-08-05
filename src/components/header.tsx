@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { Compass } from 'lucide-react';
+import { DraftingCompass } from 'lucide-react';
 
 export function Header() {
   return (
@@ -8,7 +8,7 @@ export function Header() {
       <div className="container flex h-14 items-center">
         <div className="mr-4 flex">
           <Link href="/" className="mr-6 flex items-center space-x-2">
-            <Compass className="h-6 w-6" />
+            <DraftingCompass className="h-6 w-6" />
             <span className="font-bold">Aether</span>
           </Link>
           <nav className="hidden items-center space-x-6 text-sm font-medium md:flex">
