@@ -1,9 +1,12 @@
 "use server";
 
 import { z } from "zod";
+import { getAuth } from "firebase-admin/auth";
+import { app } from "@/lib/firebase-admin";
 
-const emailSchema = z.object({
+const signupSchema = z.object({
   email: z.string().email({ message: "Please enter a valid email address." }),
+  password: z.string().min(6, { message: "Password must be at least 6 characters long." }),
 });
 
 type State = {
@@ -11,57 +14,29 @@ type State = {
   success?: string;
 };
 
-export async function joinWaitlistAction(prevState: State, formData: FormData): Promise<State> {
-  const validatedFields = emailSchema.safeParse({
-    email: formData.get("email"),
-  });
+export async function signupAction(prevState: State, formData: FormData): Promise<State> {
+  const validatedFields = signupSchema.safeParse(Object.fromEntries(formData.entries()));
 
   if (!validatedFields.success) {
+    const errors = validatedFields.error.flatten().fieldErrors;
     return {
-      error: validatedFields.error.flatten().fieldErrors.email?.[0],
+      error: errors.email?.[0] || errors.password?.[0],
     };
   }
 
-  const { email } = validatedFields.data;
-  const apiKey = process.env.MAILCHIMP_API_KEY;
-  const serverPrefix = process.env.MAILCHIMP_SERVER_PREFIX;
-  const audienceId = process.env.MAILCHIMP_AUDIENCE_ID;
-
-  if (!apiKey || !serverPrefix || !audienceId) {
-    console.error("Mailchimp API credentials are not set.");
-    return { error: "An unexpected error occurred. Please try again later." };
-  }
-
-  const data = {
-    email_address: email,
-    status: "subscribed",
-  };
+  const { email, password } = validatedFields.data;
 
   try {
-    const response = await fetch(
-      `https://${serverPrefix}.api.mailchimp.com/3.0/lists/${audienceId}/members`,
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `apikey ${apiKey}`,
-        },
-        body: JSON.stringify(data),
-      }
-    );
+    await getAuth(app()).createUser({
+      email,
+      password,
+    });
 
-    if (response.ok) {
-        return { success: "You’re officially on the Aether waitlist. We’ll reach out with early access to our upcoming Horizon Studio cohort and updates from the Aether community." };
-    } else {
-        const errorData = await response.json();
-        if (errorData.title === 'Member Exists') {
-             return { success: "You’re already on the waitlist! We’ll be in touch soon." };
-        }
-        console.error("Mailchimp API Error:", errorData);
-        return { error: "Failed to subscribe. Please try again." };
+    return { success: "Account created successfully! Please login." };
+  } catch (e: any) {
+    if (e.code === 'auth/email-already-exists') {
+      return { error: "An account with this email already exists." };
     }
-
-  } catch (e) {
     console.error(e);
     return { error: "An unexpected error occurred. Please try again later." };
   }

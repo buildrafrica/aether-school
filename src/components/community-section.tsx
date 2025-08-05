@@ -40,7 +40,7 @@ export function CommunitySection() {
             ))}
           </div>
           <Button asChild size="lg">
-            <Link href="#waitlist">Join the Community</Link>
+            <Link href="/signup">Join the Community</Link>
           </Button>
         </div>
       </div>

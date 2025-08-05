@@ -31,7 +31,7 @@ export function Header() {
             <Link href="/login">Login</Link>
           </Button>
           <Button asChild>
-            <Link href="/#waitlist">Join Waitlist</Link>
+            <Link href="/signup">Join Waitlist</Link>
           </Button>
         </div>
          <Sheet>

@@ -16,7 +16,7 @@ export function HeroSection() {
           </div>
           <div className="space-x-4 pt-4">
             <Button asChild size="lg">
-              <Link href="#waitlist">Join the Waitlist</Link>
+              <Link href="/signup">Join the Waitlist</Link>
             </Button>
             <Button asChild variant="outline" size="lg">
               <Link href="#plans">Explore Plans</Link>

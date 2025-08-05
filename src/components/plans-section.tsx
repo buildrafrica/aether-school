@@ -47,7 +47,7 @@ export function PlansSection() {
             </CardContent>
             <CardFooter>
               <Button className="w-full" variant="outline" asChild>
-                <Link href="#waitlist">Join for Free</Link>
+                <Link href="/signup">Join for Free</Link>
               </Button>
             </CardFooter>
           </Card>
@@ -71,7 +71,7 @@ export function PlansSection() {
             </CardContent>
             <CardFooter>
               <Button className="w-full" asChild>
-                <Link href="#waitlist">Apply for Horizon</Link>
+                <Link href="/signup">Apply for Horizon</Link>
               </Button>
             </CardFooter>
           </Card>
