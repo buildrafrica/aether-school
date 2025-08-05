@@ -3,7 +3,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { getAuth, signInWithEmailAndPassword } from "firebase/auth";
+import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword } from "firebase/auth";
 import { app } from "@/lib/firebase";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -27,8 +27,9 @@ export function LoginForm() {
     e.preventDefault();
     setIsLoading(true);
 
+    const auth = getAuth(app);
+
     try {
-      const auth = getAuth(app);
       await signInWithEmailAndPassword(auth, email, password);
       toast({
         title: "Success!",
@@ -40,16 +41,18 @@ export function LoginForm() {
       if (error.code === 'auth/user-not-found' || error.code === 'auth/wrong-password' || error.code === 'auth/invalid-credential') {
         errorMessage = "Invalid email or password. Please try again.";
       }
+      
       // Special case for demo user creation
       if (error.code === 'auth/user-not-found' && email === 'demo@aether.com') {
          try {
-            await auth.createUserWithEmailAndPassword(auth, email, password);
+            await createUserWithEmailAndPassword(auth, email, password);
             await signInWithEmailAndPassword(auth, email, password);
             toast({
                 title: "Welcome!",
                 description: "Demo account created and logged in successfully.",
             });
             router.push("/dashboard");
+            setIsLoading(false);
             return;
          } catch (creationError) {
              errorMessage = "Could not create demo user account.";
