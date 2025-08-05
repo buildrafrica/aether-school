@@ -6,8 +6,8 @@ import { Footer } from '@/components/footer';
 
 export const dynamic = 'force-dynamic';
 
-export default function WaitlistPage() {
-  const waitlist = getWaitlist();
+export default async function WaitlistPage() {
+  const waitlist = await getWaitlist();
 
   return (
     <div className="flex flex-col min-h-screen bg-background">
@@ -17,7 +17,7 @@ export default function WaitlistPage() {
           <Card>
             <CardHeader>
               <CardTitle>Waitlist Submissions</CardTitle>
-              <CardDescription>This is a list of emails submitted to the waitlist. In a real application, this page would be protected.</CardDescription>
+              <CardDescription>This is a list of emails submitted to the waitlist, stored in Firestore.</CardDescription>
             </CardHeader>
             <CardContent>
               <div className="border rounded-md">
@@ -37,7 +37,7 @@ export default function WaitlistPage() {
                       </TableRow>
                     ) : (
                       waitlist.map((entry) => (
-                        <TableRow key={entry.email}>
+                        <TableRow key={entry.id}>
                           <TableCell className="font-medium">{entry.email}</TableCell>
                           <TableCell className="text-right">{entry.submittedAt.toLocaleString()}</TableCell>
                         </TableRow>

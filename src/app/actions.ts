@@ -2,6 +2,7 @@
 
 import { z } from "zod";
 import { revalidatePath } from "next/cache";
+import { addToWaitlist } from "@/lib/waitlist-store";
 
 const emailSchema = z.object({
   email: z.string().email({ message: "Please enter a valid email address." }),
@@ -23,28 +24,9 @@ export async function joinWaitlistAction(prevState: State, formData: FormData): 
     };
   }
 
-  const zapierWebhookUrl = process.env.ZAPIER_WEBHOOK_URL;
-
-  if (!zapierWebhookUrl) {
-    console.error("Zapier Webhook URL is not configured.");
-    return { error: "An unexpected server error occurred. Please try again later." };
-  }
-
   try {
-    const response = await fetch(zapierWebhookUrl, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({ email: validatedFields.data.email }),
-    });
-
-    if (!response.ok) {
-      console.error("Zapier webhook response was not ok.", { status: response.status, statusText: response.statusText});
-      throw new Error("Failed to subscribe to the waitlist.");
-    }
+    await addToWaitlist(validatedFields.data.email);
     
-    // We can still revalidate the path if you want to keep the waitlist page as a log
     revalidatePath("/waitlist");
     return { success: "You’re officially on the Aether waitlist. We’ll reach out with early access to our upcoming Horizon Studio cohort and updates from the Aether community." };
   } catch (e) {

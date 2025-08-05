@@ -1,19 +1,40 @@
-// This is a mock store. In a real application, you would use a database.
-// This is now deprecated in favor of the Zapier integration.
+import { db } from './firebase';
+import { collection, addDoc, getDocs, orderBy, query, Timestamp } from 'firebase/firestore';
+
 export type WaitlistEntry = {
+  id: string;
   email: string;
   submittedAt: Date;
 };
 
-// This is not safe for concurrent access. For demo purposes only.
-const waitlist: WaitlistEntry[] = [];
-
-export const addToWaitlist = (email: string): void => {
-  // This is a no-op as we are now using Zapier.
-  // We keep the function to avoid breaking imports, but you can remove it if it's not used elsewhere.
+export const addToWaitlist = async (email: string): Promise<void> => {
+  try {
+    await addDoc(collection(db, 'waitlist'), {
+      email: email,
+      submittedAt: Timestamp.now(),
+    });
+  } catch (error) {
+    console.error('Error adding document: ', error);
+    throw new Error('Could not add to waitlist.');
+  }
 };
 
-export const getWaitlist = (): WaitlistEntry[] => {
-  // This will now always be empty as data is sent to Zapier.
-  return [];
+export const getWaitlist = async (): Promise<WaitlistEntry[]> => {
+  try {
+    const q = query(collection(db, 'waitlist'), orderBy('submittedAt', 'desc'));
+    const querySnapshot = await getDocs(q);
+    const waitlist: WaitlistEntry[] = [];
+    querySnapshot.forEach((doc) => {
+      const data = doc.data();
+      waitlist.push({
+        id: doc.id,
+        email: data.email,
+        submittedAt: (data.submittedAt as Timestamp).toDate(),
+      });
+    });
+    return waitlist;
+  } catch (error) {
+    console.error('Error getting documents: ', error);
+    return [];
+  }
 };
