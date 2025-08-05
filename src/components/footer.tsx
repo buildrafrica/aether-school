@@ -32,11 +32,8 @@ export function Footer() {
           </div>
         </div>
         <div className="flex flex-col items-center justify-between gap-4 pt-8 mt-8 border-t md:flex-row">
-          <p className="text-sm text-muted-foreground">&copy; {new Date().getFullYear()} Aether / Buildr Africa. All rights reserved.</p>
+          <p className="text-sm text-muted-foreground">&copy; 2025 Aether / Buildr Africa. All rights reserved.</p>
           <nav className="flex gap-4 sm:gap-6">
-            <Link href="/waitlist" className="text-sm hover:underline underline-offset-4 text-muted-foreground">
-              Waitlist Data
-            </Link>
             <Link href="#" className="text-sm hover:underline underline-offset-4 text-muted-foreground">
               Privacy Policy
             </Link>
