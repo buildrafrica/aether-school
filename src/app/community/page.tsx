@@ -1,6 +1,7 @@
 import { Header } from '@/components/header';
 import { Footer } from '@/components/footer';
 import { CommunitySection } from '@/components/community-section';
+import { TestimonialsSection } from '@/components/testimonials-section';
 
 export default function CommunityPage() {
   return (
@@ -8,6 +9,7 @@ export default function CommunityPage() {
       <Header />
       <main className="flex-1">
         <CommunitySection />
+        <TestimonialsSection />
       </main>
       <Footer />
     </div>
