@@ -3,7 +3,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword } from "firebase/auth";
+import { getAuth, signInWithEmailAndPassword } from "firebase/auth";
 import { app } from "@/lib/firebase";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -17,11 +17,6 @@ export function LoginForm() {
   const [isLoading, setIsLoading] = useState(false);
   const router = useRouter();
   const { toast } = useToast();
-
-  const handleDemoLogin = () => {
-    setEmail("demo@aether.com");
-    setPassword("password123");
-  };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -39,23 +34,7 @@ export function LoginForm() {
     } catch (error: any) {
       let errorMessage = "An unexpected error occurred. Please try again.";
       
-      // Special case for demo user creation
-      if (error.code === 'auth/user-not-found' && email === 'demo@aether.com') {
-         try {
-            await createUserWithEmailAndPassword(auth, email, password);
-            await signInWithEmailAndPassword(auth, email, password);
-            toast({
-                title: "Welcome!",
-                description: "Demo account created and logged in successfully.",
-            });
-            router.push("/dashboard");
-            setIsLoading(false);
-            return; // Exit after successful creation and login
-         } catch (creationError) {
-             console.error("Demo account creation failed:", creationError);
-             errorMessage = "Could not create demo user account.";
-         }
-      } else if (error.code === 'auth/user-not-found' || error.code === 'auth/wrong-password' || error.code === 'auth/invalid-credential') {
+      if (error.code === 'auth/user-not-found' || error.code === 'auth/wrong-password' || error.code === 'auth/invalid-credential') {
         errorMessage = "Invalid email or password. Please try again.";
       } else {
         console.error("Login error:", error);
@@ -74,12 +53,7 @@ export function LoginForm() {
   return (
     <form onSubmit={handleSubmit} className="grid gap-4">
       <div className="grid gap-2">
-        <div className="flex items-center">
-            <Label htmlFor="email">Email</Label>
-            <Button variant="link" type="button" onClick={handleDemoLogin} className="ml-auto p-0 h-auto text-xs">
-                Use Demo Account
-            </Button>
-        </div>
+        <Label htmlFor="email">Email</Label>
         <Input
           id="email"
           type="email"
