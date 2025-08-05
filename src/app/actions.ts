@@ -1,7 +1,6 @@
 "use server";
 
 import { z } from "zod";
-import { addToWaitlist } from "@/lib/waitlist-store";
 import { revalidatePath } from "next/cache";
 
 const emailSchema = z.object({
@@ -24,11 +23,32 @@ export async function joinWaitlistAction(prevState: State, formData: FormData): 
     };
   }
 
+  const zapierWebhookUrl = process.env.ZAPIER_WEBHOOK_URL;
+
+  if (!zapierWebhookUrl) {
+    console.error("Zapier Webhook URL is not configured.");
+    return { error: "An unexpected server error occurred. Please try again later." };
+  }
+
   try {
-    addToWaitlist(validatedFields.data.email);
+    const response = await fetch(zapierWebhookUrl, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ email: validatedFields.data.email }),
+    });
+
+    if (!response.ok) {
+      console.error("Zapier webhook response was not ok.", { status: response.status, statusText: response.statusText});
+      throw new Error("Failed to subscribe to the waitlist.");
+    }
+    
+    // We can still revalidate the path if you want to keep the waitlist page as a log
     revalidatePath("/waitlist");
     return { success: "Thank you! You've been added to the waitlist." };
   } catch (e) {
+    console.error(e);
     return { error: "An unexpected error occurred. Please try again later." };
   }
 }
