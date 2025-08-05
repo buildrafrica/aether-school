@@ -9,10 +9,43 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { ArrowRight, BookOpen, Users, User as UserIcon, Loader2 } from 'lucide-react';
+import { Progress } from '@/components/ui/progress';
+
+const enrolledCourses = [
+  {
+    title: 'Introduction to Revit',
+    progress: 75,
+    href: '/courses/introduction-to-revit'
+  },
+  {
+    title: 'Advanced Rhino Modeling',
+    progress: 30,
+    href: '/courses/advanced-rhino-modeling'
+  },
+];
+
+const otherLinks = [
+    {
+        title: 'Community Hub',
+        icon: <Users className="w-4 h-4 text-muted-foreground" />,
+        description: 'Connect with other designers.',
+        href: '/community',
+        cta: 'Join Discussions'
+    },
+    {
+        title: 'My Profile',
+        icon: <UserIcon className="w-4 h-4 text-muted-foreground" />,
+        description: 'Keep your account details up to date.',
+        href: '#',
+        cta: 'Manage Profile',
+        disabled: true
+    }
+]
 
 export default function DashboardPage() {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
+  const [courses, setCourses] = useState(enrolledCourses); // Will be replaced by real data fetch
 
   useEffect(() => {
     const auth = getAuth(app);
@@ -49,49 +82,62 @@ export default function DashboardPage() {
                 This is your learning homebase. Start your journey here.
               </p>
             </div>
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-                <Card>
-                    <CardHeader className="flex flex-row items-center justify-between pb-2">
-                        <CardTitle className="text-sm font-medium">My Courses</CardTitle>
-                        <BookOpen className="w-4 h-4 text-muted-foreground" />
-                    </CardHeader>
-                    <CardContent>
-                        <p className="text-xs text-muted-foreground mb-4">You are not enrolled in any courses yet.</p>
-                        <Button asChild variant="outline">
-                            <Link href="/courses">
-                                Explore Courses <ArrowRight className="ml-2 h-4 w-4" />
-                            </Link>
-                        </Button>
-                    </CardContent>
-                </Card>
-                 <Card>
-                    <CardHeader className="flex flex-row items-center justify-between pb-2">
-                        <CardTitle className="text-sm font-medium">Community Hub</CardTitle>
-                        <Users className="w-4 h-4 text-muted-foreground" />
-                    </CardHeader>
-                    <CardContent>
-                        <p className="text-xs text-muted-foreground mb-4">Connect with other designers.</p>
-                         <Button asChild variant="outline">
-                            <Link href="/community">
-                                Join Discussions <ArrowRight className="ml-2 h-4 w-4" />
-                            </Link>
-                        </Button>
-                    </CardContent>
-                </Card>
-                 <Card>
-                    <CardHeader className="flex flex-row items-center justify-between pb-2">
-                        <CardTitle className="text-sm font-medium">My Profile</CardTitle>
-                        <UserIcon className="w-4 h-4 text-muted-foreground" />
-                    </CardHeader>
-                    <CardContent>
-                        <p className="text-xs text-muted-foreground mb-4">Keep your account details up to date.</p>
-                        <Button asChild variant="outline" disabled>
-                            <Link href="#">
-                                Manage Profile <ArrowRight className="ml-2 h-4 w-4" />
-                            </Link>
-                        </Button>
-                    </CardContent>
-                </Card>
+            
+            <div className="mb-12">
+                <h2 className="text-2xl font-bold tracking-tight mb-4 font-headline">My Courses</h2>
+                {courses.length > 0 ? (
+                    <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                        {courses.map((course) => (
+                             <Card key={course.title}>
+                                <CardHeader>
+                                    <CardTitle>{course.title}</CardTitle>
+                                </CardHeader>
+                                <CardContent className="flex flex-col gap-4">
+                                   <div>
+                                     <Progress value={course.progress} className="h-2 mb-2" />
+                                     <span className="text-xs text-muted-foreground">{course.progress}% complete</span>
+                                   </div>
+                                    <Button asChild variant="outline" className="w-full">
+                                        <Link href={course.href}>
+                                            Resume Course <ArrowRight className="ml-2 h-4 w-4" />
+                                        </Link>
+                                    </Button>
+                                </CardContent>
+                            </Card>
+                        ))}
+                    </div>
+                ) : (
+                     <Card>
+                        <CardContent className="pt-6 flex flex-col items-center justify-center text-center gap-4">
+                            <BookOpen className="w-10 h-10 text-muted-foreground" />
+                            <p className="text-muted-foreground">You are not enrolled in any courses yet.</p>
+                            <Button asChild>
+                                <Link href="/courses">
+                                    Explore Courses <ArrowRight className="ml-2 h-4 w-4" />
+                                </Link>
+                            </Button>
+                        </CardContent>
+                    </Card>
+                )}
+            </div>
+
+            <div className="grid gap-6 md:grid-cols-2">
+                {otherLinks.map(link => (
+                    <Card key={link.title}>
+                        <CardHeader className="flex flex-row items-center justify-between pb-2">
+                            <CardTitle className="text-sm font-medium">{link.title}</CardTitle>
+                            {link.icon}
+                        </CardHeader>
+                        <CardContent>
+                            <p className="text-xs text-muted-foreground mb-4">{link.description}</p>
+                            <Button asChild variant="outline" disabled={link.disabled}>
+                                <Link href={link.href}>
+                                    {link.cta} <ArrowRight className="ml-2 h-4 w-4" />
+                                </Link>
+                            </Button>
+                        </CardContent>
+                    </Card>
+                ))}
             </div>
           </div>
         </section>
