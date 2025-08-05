@@ -8,7 +8,7 @@ import { Footer } from '@/components/footer';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
-import { ArrowRight, BookOpen, Users, User as UserIcon, Loader2, MessageCircle } from 'lucide-react';
+import { ArrowRight, BookOpen, Users, User as UserIcon, Loader2, MessageCircle, Bell, Download, Award } from 'lucide-react';
 import { Progress } from '@/components/ui/progress';
 
 const enrolledCourses = [
@@ -55,7 +55,22 @@ const quickLinks = [
         cta: 'Message Mentor',
         disabled: true
     }
-]
+];
+
+const notifications = [
+    {
+        title: "New course just dropped: Sustainable Design",
+        href: "/courses"
+    },
+    {
+        title: "Your Horizon Studio application was received!",
+        href: "#"
+    },
+    {
+        title: "Community Challenge: Redesign a local landmark.",
+        href: "/community"
+    }
+];
 
 export default function DashboardPage() {
   const [user, setUser] = useState<User | null>(null);
@@ -98,63 +113,84 @@ export default function DashboardPage() {
               </p>
             </div>
             
-            <div className="mb-12">
-                <h2 className="text-2xl font-bold tracking-tight mb-4 font-headline">My Courses</h2>
-                {courses.length > 0 ? (
-                    <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-                        {courses.map((course) => (
-                             <Card key={course.title}>
-                                <CardHeader>
-                                    <CardTitle>{course.title}</CardTitle>
-                                </CardHeader>
-                                <CardContent className="flex flex-col gap-4">
-                                   <div>
-                                     <Progress value={course.progress} className="h-2 mb-2" />
-                                     <span className="text-xs text-muted-foreground">{course.progress}% complete</span>
-                                   </div>
-                                    <Button asChild variant="outline" className="w-full">
-                                        <Link href={course.href}>
-                                            Resume Course <ArrowRight className="ml-2 h-4 w-4" />
+            <div className="grid gap-12 lg:grid-cols-2">
+                <div className="space-y-12">
+                     <div>
+                        <h2 className="text-2xl font-bold tracking-tight mb-4 font-headline">My Courses</h2>
+                        {courses.length > 0 ? (
+                            <div className="grid gap-6">
+                                {courses.map((course) => (
+                                     <Card key={course.title}>
+                                        <CardHeader>
+                                            <CardTitle>{course.title}</CardTitle>
+                                        </CardHeader>
+                                        <CardContent className="flex flex-col gap-4">
+                                           <div>
+                                             <Progress value={course.progress} className="h-2 mb-2" />
+                                             <span className="text-xs text-muted-foreground">{course.progress}% complete</span>
+                                           </div>
+                                            <Button asChild variant="outline" className="w-full">
+                                                <Link href={course.href}>
+                                                    Resume Course <ArrowRight className="ml-2 h-4 w-4" />
+                                                </Link>
+                                            </Button>
+                                        </CardContent>
+                                    </Card>
+                                ))}
+                            </div>
+                        ) : (
+                             <Card>
+                                <CardContent className="pt-6 flex flex-col items-center justify-center text-center gap-4">
+                                    <BookOpen className="w-10 h-10 text-muted-foreground" />
+                                    <p className="text-muted-foreground">You are not enrolled in any courses yet.</p>
+                                    <Button asChild>
+                                        <Link href="/courses">
+                                            Explore Courses <ArrowRight className="ml-2 h-4 w-4" />
                                         </Link>
                                     </Button>
                                 </CardContent>
                             </Card>
-                        ))}
+                        )}
                     </div>
-                ) : (
-                     <Card>
-                        <CardContent className="pt-6 flex flex-col items-center justify-center text-center gap-4">
-                            <BookOpen className="w-10 h-10 text-muted-foreground" />
-                            <p className="text-muted-foreground">You are not enrolled in any courses yet.</p>
-                            <Button asChild>
-                                <Link href="/courses">
-                                    Explore Courses <ArrowRight className="ml-2 h-4 w-4" />
-                                </Link>
-                            </Button>
+                     <div>
+                         <h2 className="text-2xl font-bold tracking-tight mb-4 font-headline">Quick Links</h2>
+                        <div className="grid gap-6 md:grid-cols-2">
+                            {quickLinks.map(link => (
+                                <Card key={link.title}>
+                                    <CardHeader className="flex flex-row items-center justify-between pb-2">
+                                        <CardTitle className="text-sm font-medium">{link.title}</CardTitle>
+                                        {link.icon}
+                                    </CardHeader>
+                                    <CardContent>
+                                        <p className="text-xs text-muted-foreground mb-4">{link.description}</p>
+                                        <Button asChild variant="outline" disabled={link.disabled} size="sm">
+                                            <Link href={link.href}>
+                                                {link.cta} <ArrowRight className="ml-2 h-4 w-4" />
+                                            </Link>
+                                        </Button>
+                                    </CardContent>
+                                </Card>
+                            ))}
+                        </div>
+                    </div>
+                </div>
+
+                 <div>
+                     <h2 className="text-2xl font-bold tracking-tight mb-4 font-headline">Notifications</h2>
+                    <Card>
+                        <CardContent className="pt-6">
+                            <ul className="space-y-4">
+                                {notifications.map(item => (
+                                    <li key={item.title} className="flex items-start gap-4">
+                                        <Bell className="w-5 h-5 mt-1 text-primary" />
+                                        <div className="flex-1">
+                                            <Link href={item.href} className="font-medium hover:underline">{item.title}</Link>
+                                        </div>
+                                    </li>
+                                ))}
+                            </ul>
                         </CardContent>
                     </Card>
-                )}
-            </div>
-
-            <div>
-                 <h2 className="text-2xl font-bold tracking-tight mb-4 font-headline">Quick Links</h2>
-                <div className="grid gap-6 md:grid-cols-2">
-                    {quickLinks.map(link => (
-                        <Card key={link.title}>
-                            <CardHeader className="flex flex-row items-center justify-between pb-2">
-                                <CardTitle className="text-sm font-medium">{link.title}</CardTitle>
-                                {link.icon}
-                            </CardHeader>
-                            <CardContent>
-                                <p className="text-xs text-muted-foreground mb-4">{link.description}</p>
-                                <Button asChild variant="outline" disabled={link.disabled} size="sm">
-                                    <Link href={link.href}>
-                                        {link.cta} <ArrowRight className="ml-2 h-4 w-4" />
-                                    </Link>
-                                </Button>
-                            </CardContent>
-                        </Card>
-                    ))}
                 </div>
             </div>
           </div>
