@@ -7,7 +7,7 @@ const testimonials = [
     name: 'Amina Yusuf',
     role: 'Founder, TechSavvy Nigeria',
     avatar: 'https://placehold.co/100x100.png',
-    testimonial: "Aether's Hirizon Studio was a game-changer. The mentorship and connections were invaluable.",
+    testimonial: "Aether's Horizon Studio was a game-changer. The mentorship and connections were invaluable.",
     aiHint: "woman smiling",
   },
   {

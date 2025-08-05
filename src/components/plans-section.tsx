@@ -53,7 +53,7 @@ export function PlansSection() {
           </Card>
           <Card className="border-primary shadow-lg">
             <CardHeader className="pb-4">
-              <CardTitle className="text-2xl">Hirizon Studio</CardTitle>
+              <CardTitle className="text-2xl">Horizon Studio</CardTitle>
               <CardDescription>A 6-week immersive studio for ambitious designers ready to level up.</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
@@ -71,7 +71,7 @@ export function PlansSection() {
             </CardContent>
             <CardFooter>
               <Button className="w-full" asChild>
-                <Link href="#waitlist">Apply for Hirizon</Link>
+                <Link href="#waitlist">Apply for Horizon</Link>
               </Button>
             </CardFooter>
           </Card>
