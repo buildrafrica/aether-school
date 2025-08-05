@@ -8,18 +8,18 @@ export function HeroSection() {
         <div className="flex flex-col items-center space-y-4 text-center">
           <div className="space-y-2">
             <h1 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl lg:text-6xl/none font-headline">
-              Crafting the Future of African Innovation
+              Design the Future, Together.
             </h1>
             <p className="mx-auto max-w-[700px] text-muted-foreground md:text-xl">
-              Aether Studio is a venture studio dedicated to building and scaling innovative solutions for Africa's most pressing challenges.
+              Aether is a digital-first architecture school and community for future-facing designers. Learn the tools, join the movement, build what’s next.
             </p>
           </div>
           <div className="space-x-4 pt-4">
             <Button asChild size="lg">
-              <Link href="#school">Explore Aether School</Link>
+              <Link href="#waitlist">Join the Waitlist</Link>
             </Button>
             <Button asChild variant="outline" size="lg">
-              <Link href="#community">Join the Community</Link>
+              <Link href="#plans">Explore Plans</Link>
             </Button>
           </div>
         </div>

@@ -3,8 +3,9 @@ import { HeroSection } from '@/components/hero-section';
 import { ExplanationSection } from '@/components/explanation-section';
 import { SchoolSection } from '@/components/school-section';
 import { CommunitySection } from '@/components/community-section';
-import { TestimonialsSection } from '@/components/testimonials-section';
+import { PlansSection } from '@/components/plans-section';
 import { WaitlistSection } from '@/components/waitlist-section';
+import { EcosystemSection } from '@/components/ecosystem-section';
 import { Footer } from '@/components/footer';
 
 export default function Home() {
@@ -16,8 +17,9 @@ export default function Home() {
         <ExplanationSection />
         <SchoolSection />
         <CommunitySection />
-        <TestimonialsSection />
+        <PlansSection />
         <WaitlistSection />
+        <EcosystemSection />
       </main>
       <Footer />
     </div>

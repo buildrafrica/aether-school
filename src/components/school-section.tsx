@@ -1,87 +1,38 @@
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
 import { Check } from 'lucide-react';
-import Link from 'next/link';
 
-const basicFeatures = [
-  'Access to core curriculum',
-  'Community forum access',
-  'Weekly live sessions',
-  'Email support',
-];
-
-const horizonFeatures = [
-  'All features from Basic',
-  'One-on-one mentorship',
-  'Exclusive project opportunities',
-  'Direct access to industry partners',
-  'Career placement assistance',
+const features = [
+  'Revit, Rhino, and design software',
+  'Visualization and storytelling',
+  'Real-world design projects',
+  'Industry tools and workflows'
 ];
 
 export function SchoolSection() {
   return (
     <section id="school" className="w-full py-12 md:py-24 lg:py-32">
       <div className="container px-4 md:px-6">
-        <div className="flex flex-col items-center justify-center space-y-4 text-center">
-          <div className="space-y-2">
-            <div className="inline-block rounded-lg bg-muted px-3 py-1 text-sm">Aether School</div>
-            <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">Choose Your Path to Mastery</h2>
-            <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-              Whether you're starting out or aiming for the horizon, we have a plan that fits your ambition.
-            </p>
+        <div className="grid gap-6 lg:grid-cols-2 lg:gap-12">
+          <div className="flex flex-col justify-center space-y-4">
+            <div className="space-y-2">
+              <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">A new model of architectural education</h2>
+              <p className="max-w-[600px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
+                The Aether School is an online, modular learning platform focused on practical tools, creative thinking, and professional growth. Choose your path. Study on your terms. Grow with others.
+              </p>
+            </div>
           </div>
-        </div>
-        <div className="mx-auto mt-12 grid max-w-5xl items-start gap-8 sm:grid-cols-2 md:gap-12 lg:max-w-none">
-          <Card>
-            <CardHeader className="text-center pb-4">
-              <CardTitle className="text-2xl">Basic</CardTitle>
-              <CardDescription>Perfect for getting started and building a strong foundation.</CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <div className="flex items-baseline justify-center space-x-2">
-                <span className="text-4xl font-bold">$49</span>
-                <span className="text-muted-foreground">/month</span>
-              </div>
-              <ul className="space-y-2 text-sm text-muted-foreground">
-                {basicFeatures.map((feature) => (
+          <div className="flex items-center">
+            <div className="grid w-full gap-4">
+              <h3 className="text-xl font-bold">Learn what matters:</h3>
+              <ul className="grid gap-2">
+                {features.map((feature) => (
                   <li key={feature} className="flex items-center gap-2">
-                    <Check className="h-4 w-4 text-primary" />
+                    <Check className="h-5 w-5 text-primary" />
                     <span>{feature}</span>
                   </li>
                 ))}
               </ul>
-            </CardContent>
-            <CardFooter>
-              <Button className="w-full" variant="outline" asChild>
-                <Link href="#waitlist">Get Started with Basic</Link>
-              </Button>
-            </CardFooter>
-          </Card>
-          <Card className="border-primary shadow-lg">
-            <CardHeader className="text-center pb-4">
-              <CardTitle className="text-2xl">Horizon</CardTitle>
-              <CardDescription>For those committed to reaching the highest levels of their craft.</CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <div className="flex items-baseline justify-center space-x-2">
-                <span className="text-4xl font-bold">$199</span>
-                <span className="text-muted-foreground">/month</span>
-              </div>
-              <ul className="space-y-2 text-sm text-muted-foreground">
-                {horizonFeatures.map((feature) => (
-                  <li key={feature} className="flex items-center gap-2">
-                    <Check className="h-4 w-4 text-primary" />
-                    <span>{feature}</span>
-                  </li>
-                ))}
-              </ul>
-            </CardContent>
-            <CardFooter>
-              <Button className="w-full" asChild>
-                <Link href="#waitlist">Reach for Horizon</Link>
-              </Button>
-            </CardFooter>
-          </Card>
+            </div>
+          </div>
         </div>
       </div>
     </section>

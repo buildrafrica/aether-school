@@ -12,12 +12,13 @@ export function Header() {
               <path d="M128,24a104,104,0,1,0,104,104A104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Z" />
               <path d="M176,80H144a48,48,0,0,0-96,0" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" />
             </svg>
-            <span className="font-bold">Aether Studio</span>
+            <span className="font-bold">Aether</span>
           </Link>
           <nav className="hidden items-center space-x-6 text-sm font-medium md:flex">
+            <Link href="#about" className="transition-colors hover:text-foreground/80 text-foreground/60">About</Link>
             <Link href="#school" className="transition-colors hover:text-foreground/80 text-foreground/60">School</Link>
             <Link href="#community" className="transition-colors hover:text-foreground/80 text-foreground/60">Community</Link>
-            <Link href="#testimonials" className="transition-colors hover:text-foreground/80 text-foreground/60">Testimonials</Link>
+            <Link href="#plans" className="transition-colors hover:text-foreground/80 text-foreground/60">Plans</Link>
           </nav>
         </div>
         <div className="flex flex-1 items-center justify-end space-x-4">

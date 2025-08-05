@@ -3,8 +3,8 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster"
 
 export const metadata: Metadata = {
-  title: 'Aether Studio',
-  description: 'Crafting the Future of African Innovation',
+  title: 'Aether',
+  description: 'Design the Future, Together.',
 };
 
 export default function RootLayout({
