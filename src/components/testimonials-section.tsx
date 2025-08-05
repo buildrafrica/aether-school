@@ -54,7 +54,7 @@ export function TestimonialsSection() {
                         <AvatarImage src={item.avatar} alt={item.name} data-ai-hint={item.aiHint} />
                         <AvatarFallback>{item.name.slice(0, 2).toUpperCase()}</AvatarFallback>
                       </Avatar>
-                      <blockquote className="text-muted-foreground italic">"{item.testimonial}"</blockquote>
+                      <blockquote className="text-muted-foreground font-accent italic">"{item.testimonial}"</blockquote>
                       <div className="font-semibold">{item.name}</div>
                       <div className="text-sm text-muted-foreground">{item.role}</div>
                     </CardContent>

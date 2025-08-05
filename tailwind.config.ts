@@ -10,8 +10,9 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        body: ['Inter', 'sans-serif'],
-        headline: ['Inter', 'sans-serif'],
+        body: ['Inter', 'Manrope', 'sans-serif'],
+        headline: ['"Plus Jakarta Sans"', 'sans-serif'],
+        accent: ['"Playfair Display"', 'serif'],
         code: ['monospace'],
       },
       colors: {
