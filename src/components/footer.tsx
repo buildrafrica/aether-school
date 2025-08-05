@@ -6,19 +6,18 @@ export function Footer() {
       <div className="container mx-auto">
         <div className="grid gap-8 md:grid-cols-3">
           <div className="space-y-2">
-            <h3 className="text-lg font-bold">Aether Ecosystem</h3>
+            <h3 className="text-lg font-bold">Aether</h3>
             <p className="text-sm text-muted-foreground">
-              Part of the Buildr Africa network — building futures through education, design, and technology.
+              Part of the Buildr Africa ecosystem.
             </p>
           </div>
           <div className="space-y-2">
             <h3 className="text-lg font-bold">Quick Links</h3>
             <nav className="flex flex-col space-y-1">
-              <Link href="#about" className="text-sm hover:underline underline-offset-4 text-muted-foreground">About</Link>
-              <Link href="#school" className="text-sm hover:underline underline-offset-4 text-muted-foreground">Aether School</Link>
-              <Link href="#community" className="text-sm hover:underline underline-offset-4 text-muted-foreground">Aether Community</Link>
-              <Link href="#waitlist" className="text-sm hover:underline underline-offset-4 text-muted-foreground">Join Waitlist</Link>
-              <Link href="#" className="text-sm hover:underline underline-offset-4 text-muted-foreground">Contact</Link>
+              <Link href="/about" className="text-sm hover:underline underline-offset-4 text-muted-foreground">About</Link>
+              <Link href="/courses" className="text-sm hover:underline underline-offset-4 text-muted-foreground">Courses</Link>
+              <Link href="/horizon-studio" className="text-sm hover:underline underline-offset-4 text-muted-foreground">Horizon Studio</Link>
+              <Link href="/community" className="text-sm hover:underline underline-offset-4 text-muted-foreground">Aether Community</Link>
             </nav>
           </div>
           <div className="space-y-2">
