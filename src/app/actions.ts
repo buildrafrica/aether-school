@@ -46,7 +46,7 @@ export async function joinWaitlistAction(prevState: State, formData: FormData): 
     
     // We can still revalidate the path if you want to keep the waitlist page as a log
     revalidatePath("/waitlist");
-    return { success: "Thank you! You've been added to the waitlist." };
+    return { success: "You’re officially on the Aether waitlist. We’ll reach out with early access to our upcoming Horizon Studio cohort and updates from the Aether community." };
   } catch (e) {
     console.error(e);
     return { error: "An unexpected error occurred. Please try again later." };
